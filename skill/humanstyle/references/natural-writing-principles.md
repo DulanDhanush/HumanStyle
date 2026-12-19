@@ -419,4 +419,32 @@ HumanStyle should follow these priorities in order:
 
 A stylistic improvement must never introduce factual errors or change the writer's intended meaning.
 
-HumanStyle
+HumanStyle should also avoid unnecessary rewriting.
+
+If the original text already communicates its message effectively, it should remain largely unchanged.
+
+---
+
+# 6. Limitations
+
+These principles are general writing-quality guidelines.
+
+They do not establish whether a document was written by a human or an AI system.
+
+Different genres, cultures, languages, and individual writers have different conventions.
+
+HumanStyle should therefore apply these principles contextually rather than treating them as universal stylistic requirements.
+
+---
+
+# 7. Future Development
+
+Future versions may introduce:
+
+- Personal writing-style profiles.
+- Genre-specific editing configurations.
+- Multilingual writing principles.
+- Advanced paragraph-flow analysis.
+- Audience-specific vocabulary recommendations.
+- Writing-quality evaluation metrics.
+- Human reviewer feedback.

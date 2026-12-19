@@ -11,6 +11,7 @@ This document records the primary and supporting research sources used to develo
 - Purpose: Identify commonly observed writing and formatting conventions in LLM-generated content.
 
 Key research areas:
+
 - AI-associated vocabulary
 - Sentence construction
 - Rhetorical patterns
@@ -27,6 +28,7 @@ Key research areas:
 - Purpose: Understand recurring linguistic characteristics of AI-generated text.
 
 Key research areas:
+
 - Lexical diversity
 - Formal and impersonal language
 - Repetitive expressions
@@ -76,3 +78,55 @@ Additional research will investigate:
 - Human writing variation.
 - Effective AI-assisted editing techniques.
 - Evaluation methods for writing quality.
+
+## 4. Natural Writing and Communication Principles
+
+### 4.1 Purdue University – Writing in Plain Style
+
+Source: https://owl.purdue.edu/owl/general_writing/writing_style/plain_style.html
+
+Purpose:
+Research clarity, conciseness, precision, and reader-focused communication.
+
+### 4.2 Purdue University – Revising for Cohesion
+
+Source: https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/revising_for_cohesion.html
+
+Purpose:
+Understand logical relationships between sentences and paragraphs.
+
+### 4.3 Purdue University – Improving Sentence Clarity
+
+Source: https://owl.purdue.edu/owl/general_writing/mechanics/sentence_clarity.html
+
+Purpose:
+Investigate sentence organisation, active voice, parallel construction, and information flow.
+
+### 4.4 Purdue University – Conciseness
+
+Source: https://owl.purdue.edu/owl/general_writing/academic_writing/conciseness/
+
+Purpose:
+Understand how to remove unnecessary words while preserving meaning.
+
+### 4.5 US National Archives – Top 10 Principles for Plain Language
+
+Source: https://www.archives.gov/open/plain-writing/10-principles.html
+
+Purpose:
+Develop audience-focused writing, appropriate organisation, and accessible communication.
+
+### 4.6 Digital.gov – Principles of Plain Language
+
+Source: https://digital.gov/guides/plain-language/principles
+
+Purpose:
+Investigate audience awareness, clear communication, and understandable content.
+
+## 5. Research Application
+
+These resources provide general writing-quality principles.
+
+They should not be interpreted as research proving that particular writing characteristics indicate AI authorship.
+
+HumanStyle uses them to establish editorial guidelines for improving generated and existing text.
