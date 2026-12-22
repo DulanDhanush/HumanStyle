@@ -1,14 +1,18 @@
-﻿n# HumanStyle â€” Cross-Platform Validation Report
+﻿# HumanStyle – Platform Validation Report
 
 **Project:** HumanStyle
+
 **Tagline:** Write like yourself. Just better.
+
 **Repository:** https://github.com/DulanDhanush/HumanStyle
-**Validation scope:** Initial cross-platform compatibility and writing behaviour
-**Status:** Testing completed in the configurations described below
+
+**Validation scope:** Cross-platform compatibility and writing behaviour
+
+**Status:** Testing completed in the configurations described below.
 
 ## 1. Purpose
 
-This report documents the initial validation of HumanStyle across ChatGPT, Cursor, Claude, and Gemini.
+This report documents the validation of HumanStyle across ChatGPT, Cursor, Claude, and Gemini.
 
 The purpose was to evaluate whether HumanStyle could:
 
@@ -25,54 +29,64 @@ The validation also examined whether the integrations could access the expected 
 
 ### 2.1 ChatGPT
 
-**Environment:** HumanStyle-enabled ChatGPT Project.
+**Environment:** ChatGPT with HumanStyle configured as a project-level skill.
 
-#### Initial test suite
+#### Initial Validation
 
-| Category             |  Tests | Average Score |
-| -------------------- | -----: | ------------: |
-| Academic Writing     |     10 |        4.96/5 |
-| Professional Writing |     10 |        4.72/5 |
-| Technical Writing    |     10 |        4.96/5 |
-| **Overall**          | **30** |    **4.88/5** |
+| Test Category                  | Results                |
+| ------------------------------ | ---------------------- |
+| Academic Writing (A01–A10)     | 10 PASS                |
+| Professional Writing (P01–P10) | 8 PASS, 2 PARTIAL PASS |
+| Technical Writing (T01–T10)    | 10 PASS                |
 
-Results:
+**Overall Results:**
 
+- Total tests: 30
 - PASS: 28
 - PARTIAL PASS: 2
 - FAIL: 0
+- Average score: 4.88/5
 
-#### Regression tests
+The initial tests demonstrated that HumanStyle could handle academic, professional, and technical writing tasks while generally preserving meaning and following the requested writing context.
 
-Three additional tests were conducted after refining the core instructions.
+Two professional writing tests identified areas for improvement:
 
-| Test                         | Score | Result |
-| ---------------------------- | ----: | ------ |
-| Generic Business Language    | 4.8/5 | PASS   |
-| Explicit Output Requirements | 5.0/5 | PASS   |
-| Proportionate Explanations   | 5.0/5 | PASS   |
+- P07: The response retained generic wording when more specific language could have been used based on the information already provided.
+- P08: The response did not fully explain the corrections as requested.
 
-**Regression average:** 4.93/5
+#### Regression Testing
 
-The refinements addressed generic wording, missing requested explanations, and unnecessarily lengthy supporting commentary.
+Following refinements to the core instructions, the affected professional writing tests were repeated.
+
+| Test | Initial Score | Updated Score | Result |
+| ---- | ------------: | ------------: | ------ |
+| P07  |         4.0/5 |         4.8/5 | PASS   |
+| P08  |         4.5/5 |         5.0/5 | PASS   |
+| P09  |         4.5/5 |         5.0/5 | PASS   |
+
+The regression tests demonstrated improvements in handling generic language, following explicit requirements, and keeping explanations proportionate to the task.
+
+**Conclusion:** Successful integration in the tested ChatGPT project environment, with improvements confirmed through regression testing.
 
 ### 2.2 Cursor
 
-**Environment:** Cursor project using `.cursor/skills/humanstyle/`.
+**Environment:** Cursor with HumanStyle installed as a skill.
 
-| Validation Area             | Score | Result |
-| --------------------------- | ----: | ------ |
-| Skill discovery             |     â€” | PASS   |
-| Core instruction loading    | 5.0/5 | PASS   |
-| Reference document access   | 5.0/5 | PASS   |
-| Technical writing behaviour | 4.9/5 | PASS   |
-| Unnecessary rewriting       | 5.0/5 | PASS   |
+| Test                                  | Score | Result |
+| ------------------------------------- | ----: | ------ |
+| Skill Discovery and Reference Loading | 5.0/5 | PASS   |
+| Technical Writing                     | 4.9/5 | PASS   |
+| Unnecessary Rewriting                 | 5.0/5 | PASS   |
 
 The tests confirmed that Cursor could discover the HumanStyle skill, access its core instructions and four reference documents, and follow its writing requirements.
+
+The technical writing test demonstrated that the skill could preserve technical meaning. The unnecessary rewriting test confirmed that it could avoid changing text that was already clear and appropriate.
 
 **Conclusion:** Successful integration in the tested Cursor environment.
 
 ### 2.3 Claude
+
+#### Claude.ai
 
 **Environment:** Claude.ai with the uploaded and enabled HumanStyle custom skill.
 
@@ -88,7 +102,38 @@ Its writing behaviour also demonstrated technical meaning preservation and appro
 
 **Average:** 4.9/5
 
-**Conclusion:** Successful integration in the tested Claude environment.
+**Conclusion:** Successful integration in the tested Claude.ai environment.
+
+#### Claude Code
+
+**Environment:** Claude Code with HumanStyle installed in the personal skills directory on Windows.
+
+| Test                                 | Result |
+| ------------------------------------ | ------ |
+| Personal Installation                | PASS   |
+| Skill Discovery                      | PASS   |
+| Functional Writing Test              | PASS   |
+| Project-Level Installation File Copy | PASS   |
+
+Claude Code successfully recognised HumanStyle after installation in the personal skills directory.
+
+When asked about its available skills, Claude accurately described HumanStyle's purpose and supported writing tasks, including drafting, rewriting, editing, proofreading, and reviewing.
+
+A functional rewriting test was then conducted using a professional introduction about learning software engineering and backend technologies.
+
+The response:
+
+- Preserved the original meaning and learning stage.
+- Retained the stated Java and Spring Boot experience.
+- Avoided introducing unsupported skills or experience.
+- Improved clarity and naturalness.
+- Included a brief explanation of the changes.
+
+The project-level installation commands were also tested in a temporary Windows directory. The expected skill file and four reference documents were copied successfully.
+
+However, actual project-level skill discovery has not yet been verified.
+
+**Conclusion:** Successful personal installation, skill discovery, and functional validation in the tested Claude Code environment. Project-level discovery and macOS/Linux installation remain unverified.
 
 ### 2.4 Gemini
 
@@ -108,9 +153,11 @@ It also preserved the technical meaning of the Redis explanation and correctly a
 
 **Conclusion:** Successful integration in the tested Gemini environment.
 
-## 3. Refinements Made During Validation
+## 3. Core Instruction Refinements
 
-Three targeted improvements were introduced into the core HumanStyle instructions:
+The initial validation identified several opportunities to improve HumanStyle's core instructions.
+
+Three refinements were implemented:
 
 1. **Handling generic language:** Use specific information already provided by the user when improving vague statements. Never invent details to create artificial specificity.
 2. **Following explicit requirements:** Verify that all requested output components, including explanations and examples, are included.
@@ -122,36 +169,35 @@ The three `SKILL.md` files were verified as identical using SHA-256 hashes.
 
 The changes were committed and pushed to GitHub:
 
-`51c6e19 â€” Refine HumanStyle writing instructions`
+`51c6e19 — Refine HumanStyle writing instructions`
 
 ## 4. Overall Findings
 
-The initial validation provides positive evidence that HumanStyle can guide writing behaviour across all four tested platforms.
+The validation provides positive evidence that HumanStyle can guide writing behaviour across ChatGPT, Cursor, Claude.ai, Claude Code, and Gemini in the configurations tested.
 
 The strongest observed behaviours were:
 
 - Preserving technical terminology and meaning.
 - Improving clarity without unnecessarily changing the original text.
-- Avoiding unsupported technical explanations.
-- Recognising when no rewrite is required.
-- Following context-specific instructions.
-- Respecting the user's requested output format and level of detail.
+- Maintaining the user's intended tone and writing context.
+- Avoiding unsupported factual additions.
+- Following explicit instructions.
+- Recognising when rewriting is unnecessary.
 
-The initial ChatGPT test suite identified two partial passes in professional writing. Subsequent regression tests showed improvements in the specific areas addressed by the refinements.
+The Claude Code validation additionally demonstrated that HumanStyle can be installed in a personal skills directory, discovered by Claude Code, and used in an actual writing task.
 
 ## 5. Limitations
 
-These results should be interpreted carefully.
+The results should be interpreted within the scope of the tests performed.
 
-- The scores are qualitative evaluations, not scientific measurements.
-- The tests use a limited selection of writing samples and instructions.
-- Results do not guarantee identical behaviour across every model version.
-- Platform integration was verified only in the tested configurations.
-- Successful skill loading does not establish universal installation compatibility.
-- The results do not establish that HumanStyle can bypass AI-writing detection systems.
-- No claim is made that HumanStyle produces undetectable AI-generated writing.
-
-Further usability and installation testing is required before making broad compatibility claims.
+- The evaluations were qualitative and do not represent scientific measurements.
+- Results apply only to the specific platform configurations and test cases described.
+- Different models, versions, settings, and environments may produce different results.
+- Successful skill discovery does not guarantee identical writing behaviour across all tasks.
+- Claude Code project-level discovery has not yet been verified.
+- macOS and Linux installation instructions have not been tested.
+- These results do not establish compatibility with every AI platform or development environment.
+- HumanStyle does not guarantee that text will pass AI-detection systems.
 
 ## 6. Next Validation Phase
 
@@ -166,8 +212,16 @@ The following areas remain to be examined:
 
 ## 7. Current Assessment
 
-HumanStyle has completed its initial writing behaviour validation across four AI platforms.
+The validation demonstrates that HumanStyle can be integrated into multiple AI-assisted writing environments and can guide them towards clearer, more natural writing while preserving meaning and factual accuracy.
+
+The results also demonstrate that the skill's core instructions can be reused across different platforms, although installation methods and integration capabilities vary.
+
+HumanStyle has completed its initial writing behaviour validation across the tested AI platforms.
 
 The results support continuing towards packaging, documentation refinement, and independent usability testing.
 
+Further testing is required to expand platform coverage, verify additional installation configurations, and assess behaviour across a wider range of writing tasks.
+
 **Current status: Initial cross-platform writing validation completed. Public release readiness not yet established.**
+
+**HumanStyle — Write like yourself. Just better.**

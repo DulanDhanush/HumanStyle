@@ -1,24 +1,21 @@
 # HumanStyle for Claude
 
-## Overview
+HumanStyle is a writing improvement skill designed to help Claude produce clear, natural, and context-appropriate writing while preserving the original meaning, factual information, and writer's voice.
 
-HumanStyle uses the Agent Skills format to provide Claude with reusable writing instructions, principles, and examples.
-
-The skill is designed to improve writing clarity, naturalness, authenticity, and context awareness while preserving the writer's original meaning.
+**Philosophy:** Improve the writing without replacing the writer.
 
 ## Compatibility
 
-HumanStyle can be used with:
+HumanStyle has been tested with:
 
 - Claude Code.
 - Claude.ai custom Skills.
-- Compatible Claude Agent Skills implementations.
 
-Platform availability and installation requirements may vary.
+These integrations were tested in specific configurations. Behaviour may vary across Claude versions, account settings, and future platform updates.
 
 ## Skill Structure
 
-The HumanStyle skill uses the following structure:
+HumanStyle uses the following structure:
 
 ```text
 humanstyle/
@@ -32,20 +29,49 @@ humanstyle/
 
 `SKILL.md` contains the main instructions. The reference files provide additional guidance when required.
 
-## Installation – Claude Code
+---
 
-Claude Code supports custom skills stored in a project's `.claude/skills/` directory or the user's personal skills directory.
+## Installation — Claude Code
 
-### Project-level installation
+Claude Code supports custom skills stored in two main locations:
 
-1. Open your project directory.
-2. Create the following directory if it does not exist:
+| Installation  | Directory                      | Availability                |
+| ------------- | ------------------------------ | --------------------------- |
+| Project-level | `.claude/skills/humanstyle/`   | Within the relevant project |
+| Personal      | `~/.claude/skills/humanstyle/` | Across your local projects  |
 
-```text
-.claude/skills/
+Choose the installation method that best fits your workflow.
+
+### Option 1: Project-level installation
+
+Use this option when you want HumanStyle available only within a particular project.
+
+1. Clone or download the [HumanStyle repository](https://github.com/DulanDhanush/HumanStyle).
+2. Open a terminal in the HumanStyle repository root.
+3. Run the appropriate commands for your operating system.
+
+**Windows PowerShell:**
+
+```powershell
+$destination = ".\.claude\skills\humanstyle"
+
+New-Item -ItemType Directory -Force $destination | Out-Null
+
+Copy-Item `
+    ".\skill\humanstyle\*" `
+    $destination `
+    -Recurse `
+    -Force
 ```
 
-3. Copy the HumanStyle skill folder into it.
+**macOS/Linux:**
+
+```bash
+mkdir -p .claude/skills/humanstyle
+cp -R skill/humanstyle/. .claude/skills/humanstyle/
+```
+
+4. Open Claude Code in the project where you installed the skill.
 
 The resulting structure should look like:
 
@@ -62,32 +88,95 @@ your-project/
                 └── writing-examples.md
 ```
 
-4. Open Claude Code in the project.
-5. Ask Claude to rewrite or review a piece of writing.
+### Option 2: Personal installation
 
-Claude Code should discover the skill automatically when the request matches its description.
+Use this option when you want HumanStyle available across your local Claude Code projects.
 
-### Windows PowerShell installation
+1. Clone or download the [HumanStyle repository](https://github.com/DulanDhanush/HumanStyle).
+2. Open a terminal in the HumanStyle repository root.
+3. Run the appropriate commands for your operating system.
 
-Run these commands from the HumanStyle repository root:
+**Windows PowerShell:**
 
 ```powershell
-New-Item -ItemType Directory -Force ".\.claude\skills" | Out-Null
+$destination = "$HOME\.claude\skills\humanstyle"
 
-Copy-Item -Recurse -Force `
-    ".\skill\humanstyle" `
-    ".\.claude\skills\humanstyle"
+New-Item -ItemType Directory -Force $destination | Out-Null
+
+Copy-Item `
+    ".\skill\humanstyle\*" `
+    $destination `
+    -Recurse `
+    -Force
 ```
 
-Open Claude Code in the directory containing `.claude`.
+**macOS/Linux:**
 
-## Installation – Claude.ai
+```bash
+mkdir -p ~/.claude/skills/humanstyle
+cp -R skill/humanstyle/. ~/.claude/skills/humanstyle/
+```
 
-Claude.ai supports custom Skills through ZIP uploads on eligible plans.
+4. Open Claude Code in any project.
 
-### Prepare the ZIP package
+The resulting structure should look like:
 
-From the HumanStyle repository root, run:
+```text
+~/
+└── .claude/
+    └── skills/
+        └── humanstyle/
+            ├── SKILL.md
+            └── references/
+                ├── ai-writing-patterns.md
+                ├── context-guidelines.md
+                ├── natural-writing-principles.md
+                └── writing-examples.md
+```
+
+### Verify the installation
+
+For a personal installation, use:
+
+**Windows PowerShell:**
+
+```powershell
+Get-ChildItem "$HOME\.claude\skills\humanstyle" -Recurse
+```
+
+**macOS/Linux:**
+
+```bash
+ls -R ~/.claude/skills/humanstyle
+```
+
+For project-level installations, replace the path with the relevant project's `.claude/skills/humanstyle` directory.
+
+Claude Code should discover installed skills automatically when their descriptions match the current task. You can also explicitly request HumanStyle by using its skill name.
+
+---
+
+## Installation — Claude.ai
+
+Claude.ai supports custom Skills through ZIP uploads.
+
+### Prerequisites
+
+Before uploading HumanStyle:
+
+1. Open Claude Settings.
+2. Navigate to Capabilities.
+3. Enable Code execution and file creation (the setting may appear as Create and edit files in the updated interface).
+
+Custom Skills are available on Free, Pro, Max, Ultra, Team, and Enterprise plans. Availability on Team and Enterprise accounts may depend on organization-level permissions.
+
+For Team and Enterprise accounts, an administrator may need to enable Skills and Code execution and file creation through organization settings.
+
+### Step 1: Prepare the ZIP package
+
+Clone or download the [HumanStyle repository](https://github.com/DulanDhanush/HumanStyle).
+
+Open PowerShell in the repository root and run:
 
 ```powershell
 Compress-Archive `
@@ -96,7 +185,13 @@ Compress-Archive `
     -Force
 ```
 
-The ZIP should contain:
+On macOS/Linux, run:
+
+```bash
+zip -r humanstyle-claude.zip skill/humanstyle
+```
+
+The resulting package should contain:
 
 ```text
 humanstyle-claude.zip
@@ -109,58 +204,98 @@ humanstyle-claude.zip
         └── writing-examples.md
 ```
 
-### Upload the Skill
+Make sure the ZIP contains the `humanstyle` folder and its contents, rather than placing the files inside an additional unnecessary directory.
 
-1. Open Claude.
-2. Navigate to Settings and Skills.
-3. Find the option to upload a custom Skill.
+### Step 2: Upload the Skill
+
+The interface may vary depending on the current Claude experience.
+
+**Current Plugins interface:**
+
+1. Open Plugins in the sidebar or visit `claude.ai/plugins`.
+2. Select Add.
+3. Choose Upload plugin.
 4. Upload `humanstyle-claude.zip`.
-5. Enable the Skill if required.
-6. Test it with a writing request.
+5. Enable HumanStyle if necessary.
 
-The exact interface may change as Claude updates its Skills functionality.
+**Alternative Skills interface:**
 
-## Testing
+1. Open Customize.
+2. Select Skills.
+3. Click the `+` button.
+4. Select Create skill.
+5. Choose Upload a skill.
+6. Upload `humanstyle-claude.zip`.
+7. Enable HumanStyle.
 
-After installation, test HumanStyle with requests such as:
+**Security note:** Only upload Skills from sources you trust. Review the included instructions and reference files before enabling a custom Skill.
 
-**Test 1 – Academic writing**
+### Step 3: Test HumanStyle
 
-"Improve the clarity of this paragraph while keeping its academic tone."
+Start a conversation and provide a writing request.
 
-**Test 2 – Professional writing**
+For example:
 
-"Rewrite this LinkedIn project announcement so it sounds professional and natural."
-
-**Test 3 – Technical writing**
-
-"Improve this installation guide without changing the technical instructions."
-
-**Test 4 – Personal writing**
-
-"Help me improve this personal reflection without removing my original emotions."
+> Improve this paragraph using HumanStyle. Preserve its original meaning, factual information, and professional tone.
 
 Check whether Claude:
 
 - Preserves the original meaning.
-- Uses the correct writing context.
+- Uses the appropriate writing context.
 - Avoids unnecessary rewriting.
 - Maintains technical accuracy.
 - Produces clear and natural language.
 
-## Limitations
+---
 
-- Skill availability depends on the Claude product and account.
-- Custom Skills may require an eligible subscription or enabled features.
-- Claude Code and Claude.ai have different installation methods.
-- Skill activation is not guaranteed for every request.
+## Troubleshooting
 
-## Official Documentation
+### Claude Code does not discover HumanStyle
 
-- Claude Agent Skills: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
-- Claude Agent Skills Best Practices: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
-- Claude Code: https://code.claude.com/docs/en/skills
+Check that:
+
+- The skill is located in the correct `.claude/skills/` directory.
+- The folder contains `SKILL.md`.
+- The YAML frontmatter contains a valid skill name and description.
+- The skill directory is not accidentally nested inside another `humanstyle` directory.
+
+You can explicitly request HumanStyle to check whether Claude recognises it.
+
+### Claude.ai does not use HumanStyle
+
+Check that:
+
+- HumanStyle appears in your Skills list.
+- The skill is enabled.
+- Code execution and file creation are enabled.
+- Your account or organisation permits custom Skills.
+
+If necessary, make your request more explicit by asking Claude to use HumanStyle.
+
+### The ZIP upload fails
+
+Check that:
+
+- The archive is a valid ZIP file.
+- `SKILL.md` is inside the `humanstyle` folder.
+- All four reference documents are included.
+- The archive does not contain an unnecessary extra directory level.
 
 ---
 
-**HumanStyle – Improve the writing without replacing the writer.**
+## Limitations
+
+- Claude Code and Claude.ai use different installation methods.
+- Skill availability depends on the Claude product and account configuration.
+- Skill activation is not guaranteed for every request.
+- Behaviour may vary across model versions and platform updates.
+
+## Official Documentation
+
+- Claude Skills Help Center: https://support.claude.com/en/articles/12512180-use-skills-in-claude
+- Claude Agent Skills: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+- Claude Code Skills: https://code.claude.com/docs/en/skills
+
+---
+
+**HumanStyle — Improve the writing without replacing the writer.**
