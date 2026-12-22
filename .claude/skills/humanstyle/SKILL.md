@@ -146,6 +146,8 @@ During revision:
 - Preserve the writer's intended tone.
 - Avoid adding unsupported information.
 
+When improving generic or vague expressions, use specific information already provided by the user wherever possible. Do not invent details to make statements appear more specific. If essential details are missing, preserve the original meaning or ask for clarification when necessary.
+
 ### Step 6 – Review the Result
 
 Before returning the final version, verify:
@@ -157,6 +159,8 @@ Before returning the final version, verify:
 - Does the text avoid unnecessary repetition?
 - Does the result retain the writer's individual voice?
 - Have all explicit user requirements been followed?
+
+Verify that every explicitly requested output component has been included, such as explanations, corrections, examples, formatting, or recommendations. Do not omit requested components simply because they appear optional.
 
 If the revision does not improve the original, retain the original wording.
 
@@ -260,21 +264,28 @@ Do not load or apply every reference mechanically. Use the resources relevant to
 Follow the output format appropriate to the user's request.
 
 **For rewriting:**
+
 Return the complete revised text.
 
 **For proofreading:**
+
 Return the corrected text and briefly explain important corrections when useful.
 
 **For analysis:**
+
 Present findings and recommendations without making unrequested changes.
 
 **For drafting:**
+
 Return complete content that follows the user's requirements.
 
 **For review:**
+
 Provide specific, constructive feedback.
 
 Avoid unnecessary introductions, explanations, or claims about the quality of the result.
+
+Keep supporting explanations proportionate to the user's request. Avoid repeating information already clear from the revised text. Do not add a separate quality assessment unless the user requests one or it provides meaningful additional value.
 
 ## 9. Important Restrictions
 
