@@ -1,0 +1,45 @@
+{
+  "name": "@dulandhanush/humanstyle",
+  "version": "0.1.0",
+  "description": "A portable AI writing skill that improves clarity and naturalness while preserving meaning, facts, and individual voice.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Dulan Dhanush",
+  "homepage": "https://github.com/DulanDhanush/HumanStyle#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DulanDhanush/HumanStyle.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DulanDhanush/HumanStyle/issues"
+  },
+  "keywords": [
+    "humanstyle",
+    "ai-writing",
+    "writing-assistant",
+    "claude-skills",
+    "cursor",
+    "ai-tools",
+    "writing"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "humanstyle": "./src/cli/index.js"
+  },
+  "files": [
+    "src/",
+    "skill/",
+    "platforms/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "VERSION"
+  ],
+  "scripts": {
+    "start": "node src/cli/index.js",
+    "test": "node --test",
+    "pack:check": "npm pack --dry-run"
+  }
+}

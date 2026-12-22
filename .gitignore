@@ -1,0 +1,27 @@
+# Generated distribution packages
+/dist/
+
+# Local Claude package generated during development
+/humanstyle-claude.zip
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor and IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+# Node.js dependencies
+node_modules/
+
+# npm generated packages
+*.tgz
+
+# Generated distribution files
+/dist/
