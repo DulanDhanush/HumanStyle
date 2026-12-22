@@ -116,7 +116,7 @@ HumanStyle combines pattern awareness with context-sensitive editing.
              MEANING & FACT CHECK
                        │
                        ▼
-              REVISED WRITING
+               REVISED WRITING
                        │
                        ▼
               YOUR VOICE PRESERVED
@@ -144,22 +144,26 @@ Avoid unnecessary changes when the original writing already communicates effecti
 
 ---
 
-## ✦ Platform Compatibility
+## ✦ Tested Platform Integrations
 
 HumanStyle is designed around a portable core skill, with platform-specific integration instructions.
 
-| Platform | Integration                              | Guide                                 |
-| -------- | ---------------------------------------- | ------------------------------------- |
-| Claude   | Claude Code Skills / Claude.ai           | [Claude Guide](platforms/claude.md)   |
-| Cursor   | Agent Skills                             | [Cursor Guide](platforms/cursor.md)   |
-| ChatGPT  | Project instructions and knowledge files | [ChatGPT Guide](platforms/chatgpt.md) |
-| Gemini   | Gems and available skill workflows       | [Gemini Guide](platforms/gemini.md)   |
+The following integrations have been tested in their respective configurations:
 
-Availability and installation methods may vary depending on the platform, subscription, and product updates.
+| Platform | Tested integration                       | Guide                                 |
+| -------- | ---------------------------------------- | ------------------------------------- |
+| Claude   | Claude.ai custom skill                   | [Claude Guide](platforms/claude.md)   |
+| Cursor   | Project-level Agent Skill                | [Cursor Guide](platforms/cursor.md)   |
+| ChatGPT  | Project instructions and knowledge files | [ChatGPT Guide](platforms/chatgpt.md) |
+| Gemini   | Uploaded Gemini Skill                    | [Gemini Guide](platforms/gemini.md)   |
+
+**Important:** These results represent successful tests in specific configurations. They do not guarantee identical behaviour across every model version, account, subscription, or future platform update.
 
 ---
 
 ## ✦ Installation
+
+Choose the integration guide for your preferred platform.
 
 ### Option 1 — Cursor
 
@@ -204,13 +208,13 @@ For Claude Code, copy the contents of:
 .claude/skills/humanstyle/
 ```
 
-into your project's:
+into your project's corresponding skill directory:
 
 ```text
 .claude/skills/humanstyle/
 ```
 
-For Claude.ai, follow the instructions in the [Claude integration guide](platforms/claude.md).
+For Claude.ai, upload the packaged skill using the instructions in the [Claude integration guide](platforms/claude.md).
 
 ### Option 3 — ChatGPT
 
@@ -220,7 +224,9 @@ Follow the [ChatGPT integration guide](platforms/chatgpt.md) for setup instructi
 
 ### Option 4 — Gemini
 
-Follow the [Gemini integration guide](platforms/gemini.md) for the available setup method.
+Upload and enable the HumanStyle skill through Gemini's Skills interface.
+
+Follow the [Gemini integration guide](platforms/gemini.md) for setup instructions.
 
 ---
 
@@ -246,7 +252,6 @@ HumanStyle/
 │   └── gemini.md
 │
 ├── research/
-│   ├── additional-research.md
 │   ├── sources.md
 │   └── wikipedia-analysis.md
 │
@@ -262,7 +267,8 @@ HumanStyle/
 ├── tests/
 │   ├── academic-writing.md
 │   ├── professional-writing.md
-│   └── technical-writing.md
+│   ├── technical-writing.md
+│   └── platform-validation-report.md
 │
 ├── LICENSE
 └── README.md
@@ -301,6 +307,8 @@ It uses these observations as potential editing signals, with context determinin
 
 HumanStyle includes dedicated test suites to evaluate its behaviour across different writing contexts.
 
+### Core test suites
+
 | Test Suite           | Focus                                             | Test Cases |
 | -------------------- | ------------------------------------------------- | ---------: |
 | Academic Writing     | Essays, arguments, citations, and academic tone   |         10 |
@@ -308,16 +316,26 @@ HumanStyle includes dedicated test suites to evaluate its behaviour across diffe
 | Technical Writing    | Documentation, APIs, code comments, and accuracy  |         10 |
 | **Total**            |                                                   |     **30** |
 
-Testing is intended to evaluate:
+### Initial validation results
 
-- Meaning preservation
-- Naturalness and readability
-- Context appropriateness
-- Factual and technical accuracy
-- Individual voice preservation
-- Avoidance of unnecessary rewriting
+The initial 30-test suite was conducted using the HumanStyle-enabled ChatGPT Project.
 
-The test suites are part of ongoing validation. Their existence does not mean every platform or test case has already passed.
+| Category             | Average Score | Result                      |
+| -------------------- | ------------: | --------------------------- |
+| Academic Writing     |        4.96/5 | 10 tests completed          |
+| Professional Writing |        4.72/5 | 10 tests completed          |
+| Technical Writing    |        4.96/5 | 10 tests completed          |
+| **Overall**          |    **4.88/5** | **28 PASS, 2 PARTIAL PASS** |
+
+Three additional regression tests were conducted after refining the core instructions.
+
+Initial integration and writing behaviour checks were also completed in Cursor, Claude, and Gemini.
+
+For the detailed results, limitations, and testing configurations, see:
+
+**[Cross-Platform Validation Report](tests/platform-validation-report.md)**
+
+These scores are qualitative evaluations, not scientific measurements. The results demonstrate behaviour in the tested configurations and do not establish universal compatibility or guarantee identical results across different models.
 
 ---
 
@@ -368,17 +386,20 @@ When contributing, prioritise evidence, clarity, factual accuracy, and practical
 
 HumanStyle is actively evolving.
 
-Potential development directions include:
-
-- [ ] Complete cross-platform validation.
+- [x] Develop the core writing skill and reference documents.
+- [x] Create academic, professional, and technical test suites.
+- [x] Complete initial ChatGPT writing validation.
+- [x] Complete initial integration checks across four AI platforms.
+- [ ] Expand independent cross-platform validation.
 - [ ] Improve consistency across different AI models.
 - [ ] Expand writing examples and test coverage.
 - [ ] Introduce additional context-specific writing tests.
 - [ ] Refine pattern recognition using research and practical feedback.
 - [ ] Improve installation and integration workflows.
 - [ ] Establish a more comprehensive evaluation process.
+- [ ] Conduct independent usability testing before public release.
 
-This roadmap reflects development intentions, not completed features.
+This roadmap reflects development progress and future intentions. Completed initial tests do not mean every planned validation activity is finished.
 
 ---
 
