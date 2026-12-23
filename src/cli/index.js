@@ -4,163 +4,253 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { install } from "./commands/install.js";
+import { update } from "./commands/update.js";
+import { uninstall } from "./commands/uninstall.js";
+import { listInstallations } from "./commands/list.js";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const packageRoot = path.resolve(__dirname, "../..");
-const skillSource = path.join(packageRoot, "skill", "humanstyle");
 
 const packageJson = JSON.parse(
   fs.readFileSync(path.join(packageRoot, "package.json"), "utf8"),
 );
 
-const platforms = {
-  claude: ".claude/skills/humanstyle",
-  cursor: ".cursor/skills/humanstyle",
-};
+const SUPPORTED_PLATFORMS = ["claude", "cursor"];
 
 function showHelp() {
   console.log(`
 HumanStyle CLI v${packageJson.version}
 
-A portable AI writing skill.
+Write like yourself. Just better.
 
 Usage:
-  humanstyle <command> [platform]
+  humanstyle <command> [options]
 
 Commands:
-  install <platform>   Install HumanStyle
-  update <platform>    Update an existing installation
-  list                 Check platform installations
-  --version            Display version
-  --help               Display help
+  install       Install HumanStyle
+  update        Update an existing installation
+  uninstall     Remove an installation
+  list          List HumanStyle installations
 
-Supported platforms:
-  claude
-  cursor
+Options:
+  --platform    Target platform (claude or cursor)
+  --project     Project directory (defaults to current directory)
+  --force       Replace or remove modified files
+  --help, -h    Display help
+  --version, -v Display version
 
 Examples:
-  humanstyle install claude
-  humanstyle install cursor
-  humanstyle update claude
+  humanstyle install --platform claude
+  humanstyle install --platform cursor
+
+  humanstyle update --platform claude
+  humanstyle update --platform claude --force
+
+  humanstyle uninstall --platform claude
+  humanstyle uninstall --platform claude --force
+
   humanstyle list
+
+  humanstyle install --platform claude --project ./my-project
 `);
 }
 
-function getSkillFiles(directory, base = directory) {
-  const entries = fs.readdirSync(directory, {
-    withFileTypes: true,
-  });
+function parseArguments(args) {
+  const result = {
+    command: null,
+    platform: null,
+    projectRoot: process.cwd(),
+    force: false,
+    help: false,
+    version: false,
+  };
 
-  let files = [];
+  const positionalArguments = [];
 
-  for (const entry of entries) {
-    const fullPath = path.join(directory, entry.name);
+  for (let index = 0; index < args.length; index++) {
+    const argument = args[index];
 
-    if (entry.isDirectory()) {
-      files = files.concat(getSkillFiles(fullPath, base));
-    } else {
-      files.push(path.relative(base, fullPath));
+    if (argument === "--help" || argument === "-h") {
+      result.help = true;
+      continue;
     }
+
+    if (argument === "--version" || argument === "-v") {
+      result.version = true;
+      continue;
+    }
+
+    if (argument === "--force") {
+      result.force = true;
+      continue;
+    }
+
+    if (argument === "--platform") {
+      const value = args[++index];
+
+      if (!value || value.startsWith("--")) {
+        throw new Error("--platform requires a value.");
+      }
+
+      result.platform = value.toLowerCase();
+      continue;
+    }
+
+    if (argument.startsWith("--platform=")) {
+      result.platform = argument.slice("--platform=".length).toLowerCase();
+
+      if (!result.platform) {
+        throw new Error("--platform requires a value.");
+      }
+
+      continue;
+    }
+
+    if (argument === "--project") {
+      const value = args[++index];
+
+      if (!value || value.startsWith("--")) {
+        throw new Error("--project requires a directory.");
+      }
+
+      result.projectRoot = path.resolve(value);
+      continue;
+    }
+
+    if (argument.startsWith("--project=")) {
+      const value = argument.slice("--project=".length);
+
+      if (!value) {
+        throw new Error("--project requires a directory.");
+      }
+
+      result.projectRoot = path.resolve(value);
+      continue;
+    }
+
+    if (argument.startsWith("-")) {
+      throw new Error(`Unknown option: ${argument}`);
+    }
+
+    positionalArguments.push(argument);
   }
 
-  return files;
+  result.command = positionalArguments.shift() ?? null;
+
+  // Backward compatibility with the original:
+  // humanstyle install claude
+  if (!result.platform && positionalArguments.length > 0) {
+    result.platform = positionalArguments.shift().toLowerCase();
+  }
+
+  if (positionalArguments.length > 0) {
+    throw new Error(`Unexpected argument: ${positionalArguments[0]}`);
+  }
+
+  return result;
 }
 
-function installPlatform(platform, update = false) {
-  const relativeDestination = platforms[platform];
-
-  if (!relativeDestination) {
-    console.error(`Unsupported platform: ${platform}`);
-    console.log("Supported platforms: claude, cursor");
-    process.exitCode = 1;
-    return;
+function validatePlatform(platform) {
+  if (!platform) {
+    throw new Error("Please specify a platform using --platform.");
   }
 
-  const destination = path.resolve(process.cwd(), relativeDestination);
-
-  const existing = fs.existsSync(destination);
-
-  if (existing && !update) {
-    console.error(`HumanStyle already exists at ${relativeDestination}`);
-
-    console.log("Use the update command to update the installation.");
-
-    process.exitCode = 1;
-    return;
+  if (!SUPPORTED_PLATFORMS.includes(platform)) {
+    throw new Error(
+      `Unsupported platform: ${platform}. Supported platforms: ${SUPPORTED_PLATFORMS.join(", ")}.`,
+    );
   }
-
-  if (!existing && update) {
-    console.error(`No HumanStyle installation found at ${relativeDestination}`);
-
-    console.log("Use the install command first.");
-
-    process.exitCode = 1;
-    return;
-  }
-
-  const files = getSkillFiles(skillSource);
-
-  for (const file of files) {
-    const sourceFile = path.join(skillSource, file);
-    const destinationFile = path.join(destination, file);
-
-    fs.mkdirSync(path.dirname(destinationFile), { recursive: true });
-
-    fs.copyFileSync(sourceFile, destinationFile);
-  }
-
-  console.log(`\nHumanStyle ${update ? "updated" : "installed"} successfully.`);
-
-  console.log(`Platform: ${platform}`);
-  console.log(`Location: ${destination}`);
-  console.log(`Files: ${files.length}`);
 }
 
-function listInstallations() {
-  console.log("\nHumanStyle installations\n");
-
-  for (const [platform, directory] of Object.entries(platforms)) {
-    const destination = path.resolve(process.cwd(), directory);
-
-    const installed = fs.existsSync(path.join(destination, "SKILL.md"));
-
-    console.log(`${platform}: ${installed ? "Installed" : "Not installed"}`);
-  }
-
-  console.log("");
-}
-
-function main() {
-  const [, , command, platform] = process.argv;
-
-  if (command === "--version" || command === "-v") {
-    console.log(packageJson.version);
-    return;
-  }
-
-  if (command === "--help" || command === "-h" || !command) {
-    showHelp();
-    return;
-  }
+function runCommand(options) {
+  const { command, platform, projectRoot, force } = options;
 
   switch (command) {
     case "install":
-      installPlatform(platform);
+      validatePlatform(platform);
+
+      install({
+        platform,
+        projectRoot,
+        packageRoot,
+        packageVersion: packageJson.version,
+      });
+
       break;
 
     case "update":
-      installPlatform(platform, true);
+      validatePlatform(platform);
+
+      update({
+        platform,
+        projectRoot,
+        packageRoot,
+        packageVersion: packageJson.version,
+        force,
+      });
+
+      break;
+
+    case "uninstall":
+      validatePlatform(platform);
+
+      uninstall({
+        platform,
+        projectRoot,
+        force,
+      });
+
       break;
 
     case "list":
-      listInstallations();
+      if (platform) {
+        throw new Error(
+          "The list command displays all supported platforms. Do not specify --platform.",
+        );
+      }
+
+      if (force) {
+        throw new Error(
+          "The --force option is not supported by the list command.",
+        );
+      }
+
+      listInstallations({
+        projectRoot,
+      });
+
       break;
 
     default:
-      console.error(`Unknown command: ${command}`);
+      throw new Error(
+        command ? `Unknown command: ${command}` : "Please specify a command.",
+      );
+  }
+}
+
+export function main(args = process.argv.slice(2)) {
+  try {
+    const options = parseArguments(args);
+
+    if (options.version) {
+      console.log(packageJson.version);
+      return;
+    }
+
+    if (options.help || !options.command) {
       showHelp();
-      process.exitCode = 1;
+      return;
+    }
+
+    runCommand(options);
+  } catch (error) {
+    console.error(`\nError: ${error.message}`);
+    console.error("\nRun 'humanstyle --help' for usage information.");
+
+    process.exitCode = 1;
   }
 }
 
