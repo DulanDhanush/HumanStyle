@@ -5,8 +5,9 @@
 <br>
 
 [![GitHub](https://img.shields.io/badge/GitHub-HumanStyle-101828?style=flat-square&logo=github)](https://github.com/DulanDhanush/HumanStyle)
+[![npm version](https://img.shields.io/npm/v/@dulandhanush/humanstyle?style=flat-square&color=2563EB)](https://www.npmjs.com/package/@dulandhanush/humanstyle)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB.svg?style=flat-square)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-In%20Development-64748B?style=flat-square)](https://github.com/DulanDhanush/HumanStyle)
+[![Status](https://img.shields.io/badge/Status-v0.1.0%20Released-16A34A?style=flat-square)](https://github.com/DulanDhanush/HumanStyle/releases)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-2563EB?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
 
 <br>
@@ -163,15 +164,44 @@ See the individual integration guides for setup instructions and limitations.
 
 ## ✦ Installation
 
-HumanStyle currently supports manual installation. Its npm package and CLI have been implemented and locally validated, but the public npm release is still pending.
+HumanStyle is publicly available through npm.
 
-### Option 1 — Cursor
+### Option 1 — Install using npm (Recommended)
 
-Clone the repository:
+**Requirements:**
+
+- Node.js 22 or later.
+- npm.
+
+Install HumanStyle globally:
+
+```bash
+npm install -g @dulandhanush/humanstyle
+```
+
+Verify the installation:
+
+```bash
+humanstyle --version
+```
+
+Display available commands:
+
+```bash
+humanstyle --help
+```
+
+You can now use the HumanStyle CLI to manage supported project-level integrations.
+
+### Option 2 — Manual installation
+
+You can also install HumanStyle manually by cloning the repository.
 
 ```bash
 git clone https://github.com/DulanDhanush/HumanStyle.git
 ```
+
+#### Cursor
 
 Copy the canonical skill directory:
 
@@ -206,7 +236,7 @@ Improve it while preserving my original meaning and voice.
 
 See the [Cursor integration guide](platforms/cursor.md) for further instructions.
 
-### Option 2 — Claude
+#### Claude
 
 For Claude Code, copy the HumanStyle skill into your project's:
 
@@ -216,41 +246,21 @@ For Claude Code, copy the HumanStyle skill into your project's:
 
 For Claude.ai, follow the setup instructions in the [Claude integration guide](platforms/claude.md).
 
-### Option 3 — ChatGPT
+#### ChatGPT
 
 Use a ChatGPT Project to organise the HumanStyle instructions and reference documents.
 
 Follow the [ChatGPT integration guide](platforms/chatgpt.md) for setup instructions.
 
-### Option 4 — Gemini
+#### Gemini
 
 Follow the [Gemini integration guide](platforms/gemini.md) for the available setup method.
-
-### npm distribution — Coming soon
-
-HumanStyle is being prepared for npm distribution.
-
-The planned package name is:
-
-```text
-@dulandhanush/humanstyle
-```
-
-The planned command-line executable is:
-
-```bash
-humanstyle
-```
-
-The npm package will provide a more convenient way to manage supported project-level installations.
-
-Publication will follow packaging, security, and release validation.
 
 ---
 
 ## ✦ Command-Line Interface
 
-HumanStyle includes an initial Node.js CLI for managing supported project-level integrations.
+HumanStyle includes a Node.js CLI for managing supported project-level integrations.
 
 It is designed to help users install, update, inspect, and remove HumanStyle installations without manually copying files.
 
@@ -323,7 +333,7 @@ List installations:
 humanstyle list
 ```
 
-**Important:** These commands document the CLI interface. The npm package has not yet been published, so the `humanstyle` executable is not yet available through the planned npm installation workflow.
+**Important:** The automated CLI currently supports Claude and Cursor project-level integrations. ChatGPT and Gemini setup instructions are available separately in their respective platform guides.
 
 ---
 
@@ -487,11 +497,26 @@ HumanStyle is actively evolving.
 - [ ] Expand writing examples and test coverage.
 - [ ] Introduce additional context-specific writing tests.
 - [ ] Refine pattern recognition using research and practical feedback.
-- [ ] Complete CLI development and validation.
-- [ ] Prepare and publish the first npm release.
 - [ ] Improve documentation and installation workflows.
+- [ ] Explore additional platform integrations.
 
 This roadmap reflects development intentions, not completed features.
+
+---
+
+## ✦ Documentation
+
+- [Installation Guide](#-installation)
+- [Command-Line Interface](#-command-line-interface)
+- [Claude Integration](platforms/claude.md)
+- [Cursor Integration](platforms/cursor.md)
+- [ChatGPT Integration](platforms/chatgpt.md)
+- [Gemini Integration](platforms/gemini.md)
+- [Brand Guide](BRAND_GUIDE.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+
+**npm Package:** [@dulandhanush/humanstyle](https://www.npmjs.com/package/@dulandhanush/humanstyle)
 
 ---
 
@@ -517,7 +542,7 @@ HumanStyle exists to make AI-assisted writing more natural without taking away w
 
 Created with care by **[Dulan Dhanush](https://github.com/DulanDhanush)**
 
-[GitHub Repository](https://github.com/DulanDhanush/HumanStyle) · [Report an Issue](https://github.com/DulanDhanush/HumanStyle/issues)
+[GitHub Repository](https://github.com/DulanDhanush/HumanStyle) · [npm Package](https://www.npmjs.com/package/@dulandhanush/humanstyle) · [Report an Issue](https://github.com/DulanDhanush/HumanStyle/issues)
 
 <br>
 
