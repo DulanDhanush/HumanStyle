@@ -163,7 +163,7 @@ See the individual integration guides for setup instructions and limitations.
 
 ## ✦ Installation
 
-HumanStyle currently supports manual installation. Its dedicated npm distribution workflow is under development.
+HumanStyle currently supports manual installation. Its npm package and CLI have been implemented and locally validated, but the public npm release is still pending.
 
 ### Option 1 — Cursor
 
