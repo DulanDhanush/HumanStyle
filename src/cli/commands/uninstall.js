@@ -11,6 +11,8 @@ import {
 
 import { getFileHash } from "../utils/hash.js";
 
+import { success, warning, section, label } from "../ui/messages.js";
+
 const PLATFORMS = {
   claude: ".claude/skills/humanstyle",
   cursor: ".cursor/skills/humanstyle",
@@ -224,19 +226,37 @@ export function uninstall({
     fs.rmdirSync(manifestDirectory);
   }
 
-  console.log("\nHumanStyle uninstallation completed.");
-  console.log(`Platform: ${platform}`);
-  console.log(`Files removed: ${removedFiles.length}`);
+  console.log("");
+  success("HumanStyle uninstallation completed.");
+
+  section("Uninstallation details");
+  label("Platform", platform === "claude" ? "Claude" : "Cursor");
+  label("Removed", `${removedFiles.length} files`);
+  label("Preserved", `${preservedFiles.length} files`);
+  label("Missing", `${missingFiles.length} files`);
+
+  // Retain the original output format for compatibility with existing tests.
   console.log(`Files preserved: ${preservedFiles.length}`);
-  console.log(`Missing files: ${missingFiles.length}`);
 
   if (preservedFiles.length > 0) {
-    console.log("\nPreserved files:");
+    console.log("");
+    warning(
+      "Some files were preserved because they were modified or could not be safely removed.",
+    );
+
+    section("Preserved files");
 
     for (const file of preservedFiles) {
-      console.log(`  - ${file}`);
+      console.log(`  ${file}`);
     }
+
+    console.log("");
+    warning(
+      "Use --force only if you intentionally want to remove modified files.",
+    );
   }
+
+  console.log("");
 
   return {
     platform,

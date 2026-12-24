@@ -5,6 +5,10 @@ import { getManifestPath, readManifest } from "../utils/manifest.js";
 
 import { getFileHash } from "../utils/hash.js";
 
+import { color } from "../ui/colors.js";
+
+import { section, label, warning, success } from "../ui/messages.js";
+
 const PLATFORMS = {
   claude: ".claude/skills/humanstyle",
   cursor: ".cursor/skills/humanstyle",
@@ -155,6 +159,18 @@ function inspectInstallation(platform, projectRoot) {
   };
 }
 
+function getStatusDisplay(status) {
+  const statusStyles = {
+    installed: ["green", "bold"],
+    attention: ["yellow", "bold"],
+    unsafe: ["red", "bold"],
+    invalid: ["red", "bold"],
+    untracked: ["slate"],
+  };
+
+  return color(status, ...(statusStyles[status] ?? []));
+}
+
 export function listInstallations({ projectRoot = process.cwd() } = {}) {
   const root = path.resolve(projectRoot);
 
@@ -174,7 +190,10 @@ export function listInstallations({ projectRoot = process.cwd() } = {}) {
     }
   }
 
-  console.log("\nHumanStyle Installations\n");
+  console.log("");
+  console.log(color("HUMANSTYLE INSTALLATIONS", "blue", "bold"));
+  console.log(color("─".repeat(48), "slate"));
+  console.log("");
 
   if (installations.length === 0) {
     console.log("No HumanStyle installations found.");
@@ -185,31 +204,51 @@ export function listInstallations({ projectRoot = process.cwd() } = {}) {
     };
   }
 
-  console.log("Platform".padEnd(14) + "Version".padEnd(12) + "Status");
+  console.log(
+    color("Platform".padEnd(14), "slate") +
+      color("Version".padEnd(12), "slate") +
+      color("Status", "slate"),
+  );
 
-  console.log("-".repeat(48));
+  console.log(color("─".repeat(48), "slate"));
 
   for (const installation of installations) {
     console.log(
-      installation.platform.padEnd(14) +
-        String(installation.version ?? "Unknown").padEnd(12) +
-        installation.status,
+      color(installation.platform.padEnd(14), "white") +
+        color(String(installation.version ?? "Unknown").padEnd(12), "white") +
+        getStatusDisplay(installation.status),
     );
 
     if (installation.modifiedFiles.length > 0) {
-      console.log(`  Modified files: ${installation.modifiedFiles.join(", ")}`);
+      label("Modified", installation.modifiedFiles.join(", "));
     }
 
     if (installation.missingFiles.length > 0) {
-      console.log(`  Missing files: ${installation.missingFiles.join(", ")}`);
+      label("Missing", installation.missingFiles.join(", "));
     }
 
     if (installation.unsafeFiles.length > 0) {
-      console.log(`  Unsafe files: ${installation.unsafeFiles.join(", ")}`);
+      label("Unsafe", installation.unsafeFiles.join(", "));
     }
   }
 
-  console.log(`\n${installations.length} installation(s) found.`);
+  console.log("");
+
+  section("Summary");
+
+  console.log(`  ${installations.length} installation(s) found.`);
+
+  const attentionCount = installations.filter(
+    (installation) => installation.status !== "installed",
+  ).length;
+
+  if (attentionCount > 0) {
+    warning(`${attentionCount} installation(s) require attention.`);
+  } else {
+    success("All installations are healthy.");
+  }
+
+  console.log("");
 
   return {
     installations,

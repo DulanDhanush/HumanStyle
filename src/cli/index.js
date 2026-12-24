@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,6 +7,10 @@ import { install } from "./commands/install.js";
 import { update } from "./commands/update.js";
 import { uninstall } from "./commands/uninstall.js";
 import { listInstallations } from "./commands/list.js";
+
+import { showBanner } from "./ui/banner.js";
+import { color } from "./ui/colors.js";
+import { error } from "./ui/messages.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,41 +24,63 @@ const packageJson = JSON.parse(
 const SUPPORTED_PLATFORMS = ["claude", "cursor"];
 
 function showHelp() {
-  console.log(`
-HumanStyle CLI v${packageJson.version}
+  showBanner(packageJson.version);
 
-Write like yourself. Just better.
+  console.log(color("USAGE", "blue", "bold"));
+  console.log("  humanstyle <command> [options]");
 
-Usage:
-  humanstyle <command> [options]
+  console.log("");
+  console.log(color("COMMANDS", "blue", "bold"));
 
-Commands:
-  install       Install HumanStyle
-  update        Update an existing installation
-  uninstall     Remove an installation
-  list          List HumanStyle installations
+  const commands = [
+    ["install", "Install HumanStyle into a platform"],
+    ["update", "Update an existing installation"],
+    ["uninstall", "Remove a HumanStyle installation"],
+    ["list", "View installed HumanStyle integrations"],
+  ];
 
-Options:
-  --platform    Target platform (claude or cursor)
-  --project     Project directory (defaults to current directory)
-  --force       Replace or remove modified files
-  --help, -h    Display help
-  --version, -v Display version
+  for (const [command, description] of commands) {
+    console.log(
+      `  ${color(command.padEnd(13), "white", "bold")}${color(description, "slate")}`,
+    );
+  }
 
-Examples:
-  humanstyle install --platform claude
-  humanstyle install --platform cursor
+  console.log("");
+  console.log(color("OPTIONS", "blue", "bold"));
 
-  humanstyle update --platform claude
-  humanstyle update --platform claude --force
+  const options = [
+    ["--platform", "Target platform: claude or cursor"],
+    ["--project", "Project directory (defaults to current directory)"],
+    ["--force", "Replace or remove modified files"],
+    ["--help, -h", "Display help information"],
+    ["--version, -v", "Display the installed version"],
+  ];
 
-  humanstyle uninstall --platform claude
-  humanstyle uninstall --platform claude --force
+  for (const [option, description] of options) {
+    console.log(
+      `  ${color(option.padEnd(18), "white")}${color(description, "slate")}`,
+    );
+  }
 
-  humanstyle list
+  console.log("");
+  console.log(color("EXAMPLES", "blue", "bold"));
 
-  humanstyle install --platform claude --project ./my-project
-`);
+  const examples = [
+    "humanstyle install --platform claude",
+    "humanstyle install --platform cursor",
+    "humanstyle update --platform claude",
+    "humanstyle uninstall --platform claude",
+    "humanstyle list",
+  ];
+
+  for (const example of examples) {
+    console.log(`  ${color("$", "blue")} ${example}`);
+  }
+
+  console.log("");
+  console.log(color("Platforms: Claude  ·  Cursor", "slate"));
+  console.log(color("github.com/DulanDhanush/HumanStyle", "blue"));
+  console.log("");
 }
 
 function parseArguments(args) {
@@ -140,8 +165,6 @@ function parseArguments(args) {
 
   result.command = positionalArguments.shift() ?? null;
 
-  // Backward compatibility with the original:
-  // humanstyle install claude
   if (!result.platform && positionalArguments.length > 0) {
     result.platform = positionalArguments.shift().toLowerCase();
   }
@@ -231,6 +254,20 @@ function runCommand(options) {
   }
 }
 
+function showError(exception) {
+  console.error("");
+
+  error(`Error: ${exception.message}`);
+
+  console.error("");
+  console.error(color("NEXT STEP", "blue", "bold"));
+  console.error(
+    color("  Run 'humanstyle --help' for usage information.", "slate"),
+  );
+
+  console.error("");
+}
+
 export function main(args = process.argv.slice(2)) {
   try {
     const options = parseArguments(args);
@@ -246,10 +283,8 @@ export function main(args = process.argv.slice(2)) {
     }
 
     runCommand(options);
-  } catch (error) {
-    console.error(`\nError: ${error.message}`);
-    console.error("\nRun 'humanstyle --help' for usage information.");
-
+  } catch (exception) {
+    showError(exception);
     process.exitCode = 1;
   }
 }

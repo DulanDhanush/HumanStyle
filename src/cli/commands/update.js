@@ -19,6 +19,8 @@ import {
   writeManifest,
 } from "../utils/manifest.js";
 
+import { success, warning, section, label } from "../ui/messages.js";
+
 const PLATFORMS = {
   claude: ".claude/skills/humanstyle",
   cursor: ".cursor/skills/humanstyle",
@@ -338,8 +340,7 @@ export function update({
     }
 
     // Exclude preserved files from manifest generation.
-    // They may be symbolic links or other unsafe filesystem entries.
-    // Their original manifest entries are restored immediately afterwards.
+    // Their original manifest entries are restored afterwards.
     const managedFiles = [...trackedFiles]
       .filter((relativePath) => !Object.hasOwn(preservedEntries, relativePath))
       .sort();
@@ -351,33 +352,48 @@ export function update({
       managedFiles,
     );
 
-    // Restore original hashes for files preserved because
-    // the user modified them or because they were unsafe.
+    // Restore original hashes for preserved files.
     for (const [relativePath, entry] of Object.entries(preservedEntries)) {
       newManifest.files[relativePath] = entry;
     }
 
     writeManifest(manifestPath, newManifest);
 
-    console.log("\nHumanStyle updated successfully.");
-    console.log(`Platform: ${platform}`);
-    console.log(`Version: ${packageVersion}`);
-    console.log(`Updated: ${updatedFiles.length}`);
-    console.log(`Added: ${addedFiles.length}`);
-    console.log(`Removed: ${removedFiles.length}`);
-    console.log(`Preserved: ${preservedFiles.length}`);
+    // Branded update summary
+    console.log("");
+
+    success("HumanStyle updated successfully.");
+
+    section("Update details");
+
+    label("Platform", platform === "claude" ? "Claude" : "Cursor");
+    label("Version", packageVersion);
+
+    console.log("");
+
+    label("Updated", `${updatedFiles.length} files`);
+    label("Added", `${addedFiles.length} files`);
+    label("Removed", `${removedFiles.length} files`);
+    label("Preserved", `${preservedFiles.length} files`);
 
     if (conflicts.length > 0) {
-      console.log("\nFiles requiring attention:");
+      console.log("");
+
+      warning(`${conflicts.length} file(s) require attention.`);
+
+      section("Files requiring attention");
 
       for (const file of conflicts) {
-        console.log(`- ${file}`);
+        console.log(`  ${file}`);
       }
 
-      console.log(
-        "\nUse --force only if you intentionally want to replace modified files.",
+      console.log("");
+      warning(
+        "Use --force only if you intentionally want to replace modified files.",
       );
     }
+
+    console.log("");
 
     return {
       updatedFiles,
